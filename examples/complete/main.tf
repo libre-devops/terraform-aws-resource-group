@@ -36,13 +36,13 @@ module "rg" {
   resource_groups = {
     # The default: everything tagged ResourceGroup = <this name>.
     (local.rg_name) = {
-      description = "Everything deployed with this group's tags."
+      description = "Everything deployed with the tags of this group."
       timeouts    = { create = "5m" }
     }
 
     # Its own tag filters: every bucket of one cost centre, in two environments.
     (local.rg_cost_name) = {
-      description = "Buckets billed to cost centre 1888/67."
+      description = "Buckets billed to cost centre 1888-67."
       tag_filters = {
         CostCentre  = [module.tags.core_tags["CostCentre"]]
         Environment = [module.tags.environment, "Dev"]

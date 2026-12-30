@@ -39,6 +39,10 @@ variable "resource_groups" {
     AWS::S3::Bucket); the default is AWS::AllSupported. tags are added to the module's tags on the
     group itself. timeouts sets the create and update timeouts; each key left unset uses the
     provider's default.
+
+    description takes letters, digits, spaces, underscores, dots and hyphens only, up to 1024
+    characters: AWS refuses anything else, a comma or an apostrophe included, when the group is
+    created.
   EOT
   type = map(object({
     description           = optional(string)
@@ -67,6 +71,12 @@ variable "resource_groups" {
   }))
   default  = {}
   nullable = false
+
+  # AWS checks this only when the group is created, so it is checked here at plan.
+  validation {
+    condition     = alltrue([for g in values(var.resource_groups) : g.description == null ? true : length(g.description) <= 1024 && can(regex("^[\\sa-zA-Z0-9_.-]*$", g.description))])
+    error_message = "A group's description takes letters, digits, spaces, underscores, dots and hyphens only, up to 1024 characters. AWS refuses anything else, such as a comma, an apostrophe or a slash."
+  }
 
   validation {
     condition     = alltrue([for name in keys(var.resource_groups) : can(regex("^[a-zA-Z0-9_.-]{1,300}$", name))])

@@ -257,3 +257,42 @@ run "warns_when_tags_already_hold_the_membership_key" {
 
   expect_failures = [check.membership_tag_not_in_tags]
 }
+
+run "refuses_a_description_aws_does_not_take" {
+  command = plan
+
+  variables {
+    resource_groups = {
+      "rg-ldo-euw2-tst-001" = { description = "Everything deployed with this group's tags, in one place." }
+    }
+  }
+
+  expect_failures = [var.resource_groups]
+}
+
+run "takes_a_description_aws_takes" {
+  command = plan
+
+  variables {
+    resource_groups = {
+      "rg-ldo-euw2-tst-001" = { description = "Everything of app_1 in eu-west-2. Version 1.0" }
+    }
+  }
+
+  assert {
+    condition     = aws_resourcegroups_group.this["rg-ldo-euw2-tst-001"].description == "Everything of app_1 in eu-west-2. Version 1.0"
+    error_message = "A description of letters, digits, spaces, underscores, dots and hyphens should reach the group."
+  }
+}
+
+run "refuses_a_description_that_is_too_long" {
+  command = plan
+
+  variables {
+    resource_groups = {
+      "rg-ldo-euw2-tst-001" = { description = join("", [for i in range(103) : "aaaaaaaaaa"]) }
+    }
+  }
+
+  expect_failures = [var.resource_groups]
+}
