@@ -128,7 +128,7 @@ e2e stack="minimal":
     }
 
     $path = 'examples/{{ stack }}'
-    $key = 'terraform-aws-resource-group-{{ stack }}.tfstate'
+    $key = 'terraform-aws-resource-group-examples-{{ stack }}.tfstate'
 
     Invoke-LdoTerraformFmtCheck -CodePath $path
     Invoke-LdoTerraformInit -CodePath $path -InitArgs @(
@@ -170,7 +170,7 @@ _run op stack ws:
     }
 
     $path = 'examples/{{ stack }}'
-    $key = 'terraform-aws-resource-group-{{ stack }}.tfstate'
+    $key = 'terraform-aws-resource-group-examples-{{ stack }}.tfstate'
 
     Invoke-LdoTerraformFmtCheck -CodePath $path
     Invoke-LdoTerraformInit -CodePath $path -InitArgs @(
